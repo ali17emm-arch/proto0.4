@@ -1,0 +1,98 @@
+
+/* Contenedor de la fórmula */
+.formula-actual {
+    margin: 15px auto;
+    padding: 14px 18px;
+    max-width: 850px;
+    background: #f1f6fc;
+    border-radius: 9px;
+    border-left: 4px solid #174a8b;
+    text-align: center;
+}
+
+/* Título */
+.formula-actual h2 {
+    color: #174a8b;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+/* Fórmula general */
+.formula-general {
+    font-size: 19px;
+    font-weight: bold;
+    color: #174a8b;
+    margin: 8px 0;
+}
+
+/* Sustitución matemática */
+.formula-operacion {
+    background: white;
+    padding: 9px;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.formula-operacion p {
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Resultados */
+.resultado-onda {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.resultado-onda div {
+    background: white;
+    padding: 9px 16px;
+    border-radius: 6px;
+    min-width: 145px;
+}
+
+.resultado-onda span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.resultado-onda strong {
+    font-size: 17px;
+    color: #174a8b;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+    .formula-actual {
+        padding: 12px;
+    }
+
+    .formula-actual h2 {
+        font-size: 17px;
+    }
+
+    .formula-general {
+        font-size: 17px;
+    }
+
+    .formula-operacion p {
+        font-size: 14px;
+    }
+
+    .resultado-onda {
+        gap: 8px;
+    }
+
+    .resultado-onda div {
+        min-width: 120px;
+        padding: 8px;
+    }
+}

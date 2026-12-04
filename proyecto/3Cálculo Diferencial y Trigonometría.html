@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema_Calculo</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/limites.css">
+    <link rel="icon" href="image/Mate.svg" type="imagen/x-icon">
+    <link rel="stylesheet" href="css/calculo.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/calculo diferencia.js" defer></script>
+</head>
+<body>
+    <main>
+    <nav class="menu" aria-label="Secciones">
+    <details>
+        <summary>
+            <img src="image/menu.png" alt="Menú">
+        </summary>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="1problematica.html">Problema</a></li>
+                <li><a href="2Prueba.limite.html">Funciones utilizadas</a></li>
+                <li><a href="4segunda derivada.html">Física del Sonido y Frecuencia</a></li>
+                <li><a href="5Neurociencia.html">Neurociencia y Sueño (Ondas Delta)</a></li>
+            </ul>
+        </details>
+    </nav>
+    </main>
+    <header>
+        <h1>1. Cálculo Diferencial y Trigonometría</h1>
+    </header>
+    <h1>A. Funciones trigonométricas y modelado de ondas</h1>
+    <p class="parrafo_1">En el curso del semestre en la materia de matemáticas 5: Calculo diferencial e integral, la función de seno se emplea como modelo periódico ya que describiré oscilaciones continuas y simétricas alrededor de un eje central. Utilizando la siguiente ecuación para la describir las ondas del movimiento del sonido se utilizará:</p>
+    <p style="text-align: center;font-size: 29px;">y(t)=Asin(2πft)</p>
+    <p class="parrafo_1">Esta fórmula sale de la geometría del círculo unitario como definición de la física de frecuencias:</p>
+    <section class="recuadro">
+    <h1>La proyección circular (sinθ):</h1>
+    <p class="parrafo_1">En trigonometría, si un punto gira en un círculo de radio A formando un ángulo θ, su altura vertical es y=A sinθ. Al avanzar el ángulo de forma constante en el tiempo, esa altura traza una onda senoidal.</p>
+    </section>
+    <section class="recuadro">
+        <h1>Conversión de ciclos a radianes (2π):</h1>
+        <p class="parrafo_1">Una vuelta o ciclo completo de cualquier onda equivale a 360°, que en radianes es exactamente 2π rad.</p>
+    </section>
+    <section class="recuadro">
+        <h1>Incorporación del tiempo y la frecuencia (f ⋅ t):</h1>
+        <p class="parrafo_1">Por definición física, la frecuencia f es el número de ciclos que ocurren en 1 segundo. Por lo tanto, en t segundos se completan f ⋅ t ciclos.</p>
+    </section>
+    <section class="recuadro">
+        <h1>Ensamblaje final:</h1>
+        <p class="parrafo_1">Multiplicando el número de ciclos (ft) por los radianes que vale cada ciclo (2π), obtenemos el ángulo total θ(t)=2πft, que al sustituirse en y=A sinθ da como resultado la operación del inicio.</p>
+        <p style="text-align: center; font-size: 29px;">y(t)=Asin(2πft)</p>
+        
+<div class="grafica">
+    <canvas id="graficaOnda"></canvas>
+</div>
+
+<!-- Visualización de la fórmula en tiempo real -->
+<div class="formula-actual">
+
+    <h2>Valor instantáneo de la onda</h2>
+
+    <p class="formula-general">
+        y(t) = A · sen(2πft)
+    </p>
+
+    <div class="formula-operacion">
+        <p id="formulaSustitucion">
+            y = 2 · sen(2π · 1 · 0.00)
+        </p>
+    </div>
+
+    <div class="resultado-onda">
+        <div>
+            <span>Tiempo actual</span>
+            <strong id="tiempoActual">0.00 s</strong>
+        </div>
+
+        <div>
+            <span>Resultado de la fórmula</span>
+            <strong id="resultadoActual">0.000</strong>
+        </div>
+    </div>
+
+</div>
+
+<div id="datosOnda"></div>
+<div id="explicacionOnda"></div>
+
+
+    <div id="datosOnda"></div>
+        <div id="explicacionOnda"></div>
+    <p class="parrafo_1">Valor de la onda en un instante y(t): Indica la magnitud de la oscilación (presión acústica o desplazamiento) en el momento exacto t. Amplitud (A) : Marca el alcance máximo de la onda hacia arriba (cresta) y hacia abajo (valle), fijando su rango en [−A , A] y representando la intensidad o volumen del sonido. Frecuencia sonora (f) : Es el número de ciclos completos por segundo en Hertz (Hz), ubicada directamente dentro del argumento del seno. Tiempo (t) : Variable independiente medida en segundos (s). Periodo (T) : Es la duración en segundos de un ciclo completo, relacionado con la frecuencia mediante</p>
+    </section>
+    <header>
+    <h1>B. Radianes y función compuesta en y(t)=Asin(2πft)</h1>
+    </header>
+<section class="recuadro">
+<div class="internos">
+    <h1>Por qué se trabaja en radianes:</h1>
+    <p class="parrafo_1">En Cálculo Diferencial (notas de la Facultad deCiencias y Facultad de Ingeniería de la UNAM), la derivada de sin(θ) es cos(θ) solo cuando θ está en radianes. Esto se debe a que en radianes se cumple el límite trigonométrico fundamental limθ→ sinθ/θ = 1 en grados aparecería un factor extra π/180°</p>
+</div>
+<div class="internos">    
+<h1>Anidar la frecuencia como función compuesta:</h1>
+<p class="parrafo_1">Un ciclo entero equivale a 2π rad. Si hay f ciclos por segundo, en t segundos se acumulan f ⋅ t ciclos, lo que da un ángulo interior de 2π f t rad es una función compuesta de una función exterior seno y una función lineal interior</p>
+<h1>u(t)=2πft</h1>
+</div>
+</section>
+<header>
+    <h1>C. Utilización de la primera derivada como su deducción de la función: y(t)=Asin(2πft)</h1>
+</header>
+    <section class="recuadro">
+        <p class="parrafo_1">1- Utilizamos la primera derivada para calcular la velocidad instantánea de vibración,
+esto indica que tan rápido cambia (sube o baja) la presión sonora en un ambiente en
+cualquier momento exacto t . Cuando y′(t) está en su máximo, la onda cruza por el
+punto de equilibrio a su velocidad máxima.
+También para encontrar los tiempos críticos de la función y′(t)=0 al igualar a cero,
+localizando el momento exacto en que la onda deja de subir o bajar, estos momentos
+corresponde a las crestas (Puntos máximos de compresión del aire) y valles
+(máximos rarefacción, o puntos mínimos).</p>
+        <p class="parrafo_1">La deducción inicia con la aplicación de la regla del múltiplo constante (la constante A sale de la derivada), la derivada del seno d/du[sin(u)]=cos(u) y la regla de la cadena multiplicando por la derivada interna  d/dt=2πft=2πf.</p>
+        <p style="text-align: center;font-size: 29px;">y'=A*d/dt[sin(2π ft)]=2πftAcos(2πft)</p>
+        <div class="internos">
+            <H1>Velocidad de vibración:</H1>
+            <P class="parrafo_1">Representa qué tan rápido cambia el valor de la onda en el instante t.</P>
+        <h1>Puntos críticos y periodo T:</h1>
+        <p class="parrafo_1">Al resolver 2πfAcos(2πft)=0, hallamos los tiempos donde cos(2πft)=0 (argumentos π/2, 3π/2, 5π/2...). La diferencia entre dos crestas consecutivas (por ejemplo, argumentos separadas π/2 y 5π/2 por 2π) da el periodo:</p>
+        <h1 style="text-align: center; font-size: 30px;">2πf*T=2π → T=1/f</h1>
+    </section>
+    </div>
+<header>
+    <h1>2. Segunda derivada: y''(t)</h1>
+</header>
+<section class="recuadro">
+    <h1>Clasificar máximos y mínimos (Criterio de concavidad):</h1>
+    <p class="parrafo_1">Sirve para comprobar matemáticamente qué tipo de punto crítico encontramos con la primera derivada: Si y''(tk)<0, la curva es cóncava hacia abajo y se confirma un máximo relativo (cresta). Si y''(tk)>0, la curva es cóncava hacia arriba y se confirma un mínimo relativo (valle).</p>
+    <h1>Medir la aceleración de la onda: </h1>
+    <p class="parrafo_1">Representa qué tan brusco es el cambio de velocidad en cada instante. Alcanza su valor máximo (36π^2*A para f=3Hz)justo en los extremos de la onda (crestas y valles), donde la partícula frena e invierte su movimiento</p>
+    <h1>Demostrar el Movimiento Armónico Simple (MAS) y comparar energía:</h1>
+    <p class="parrafo_1">Permite comprobar la ecuación y"(t)= -(2πf)^2*y(t) .Además, como la aceleración máxima depende del cuadrado de la frecuencia ( f^2), demuestra matemáticamente que una frecuencia baja 3Hz como (rango Delta) produce oscilaciones suaves y de muy baja energía mecánica frente a frecuencias altas, lo cual respalda la analogía con un estímulo relajante.</p>
+    <div class="internos">
+    <p class="parrafo_1">Derivamos y'(t)=2πftAcos(2πft) respecto a t, usando que la derivada de cos(u) es -sin(u) y volviendo a aplicar la regla de la cadena (d/dt=2πft=2πf)</p>
+    <h1 style="text-align: center; font-size: 30px;">y"(t)=2π fA*(-sin(2π ft))*(2\pi f)=-(2π f)^2Asin(2π ft)=-4π^2f^2Asin(2π ft)</h1>
+    <p class="parrafo_1">Esto muestra que la aceleración es proporcional al desplazamiento y de signo opuesto (fuerza restauradora hacia el equilibrio).</p>
+    <h1  style="text-align: center; font-size: 30px;">y"=-(2π f)^2Asin(2π ft)</h1>
+    </div>
+</section>
+</html>

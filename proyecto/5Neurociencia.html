@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema_Calculo</title>
+    <link rel="stylesheet" href="css/calculo.css">
+    <link rel="stylesheet" href="css/neurociencia.css">
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/calculo.css">
+    <link rel="stylesheet" href="css/limites.css">
+    <script src="js/neurociencia.js" defer></script>
+    <link rel="icon" href="image/Mate.svg" type="imagen/x-icon">
+</head>
+<body>
+<main>
+    <nav class="menu" aria-label="Secciones">
+    <details>
+        <summary>
+            <img src="image/menu.png" alt="Menú">
+        </summary>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="1problematica.html">Problema</a></li>
+                <li><a href="2Prueba.limite.html">Funciones utilizadas</a></li>
+                <li><a href="3Cálculo Diferencial y Trigonometría.html">Cálculo Diferencial y Trigonometría</a></li>
+                <li><a href="4segunda derivada.html">Fisica del sonido</a></li>
+            </ul>
+        </details>
+    </nav>
+</main>
+<header>
+    <h1>Neurociencia y Sueño (Ondas Delta)</h1>
+</header>
+<section class="recuadro">
+    <h1>Ondas cerebrales: Diferencia entre ondas Delta, Theta, Alfa y Beta</h1>
+    <p class="parrafo_1">Las ondas cerebrales son patrones rítmicos o repetitivos de actividad eléctrica producidos cuando grandes grupos de neuronas se comunican y sincronizan sus señales en el cerebro. Se miden en hercios (Hz), cuando muchas neuronas presentan actividad coordinada, es posible registrar estos patrones eléctricos mediante un aparato llamado electroencefalograma (EEG). Estos patrones se representan como ondas y se clasifican según su frecuencia, es decir, la cantidad de ciclos que ocurren en un segundo.</p>
+    <div class="internos">
+        <h1>Tipos de ondas cerebrales</h1>
+        <p class="parrafo_1">·Ondas Delta (0.5–4 Hz): Son las ondas más lentas de esta clasificación. Se relacionan principalmente con el sueño profundo, especialmente durante la fase N3 del sueño no REM. Se asocian con procesos importantes de recuperación y descanso.</p>
+        <p class="parrafo_1">·Ondas Theta (4–8 Hz): Aparecen durante las primeras etapas del sueño y también pueden presentarse durante la somnolencia. Se relacionan con estados de relajación y determinadas actividades de memoria y creatividad.</p>
+        <p class="parrafo_1">·Ondas Alfa (8–13 Hz): Se observan principalmente cuando una persona está despierta, tranquila y con los ojos cerrados. Son características de estados de relajación. Ondas Beta (13–30 Hz): Se relacionan con la actividad mental durante la vigilia, como concentrarse, pensar, resolver problemas o prestar atención.</p>
+        <p class="parrafo_1">·Ondas Beta (13–30 Hz): Se relacionan con la actividad mental durante la vigilia, como concentrarse, pensar, resolver problemas o prestar atención.</p>
+        <p class="parrafo_1">·Ondas Gamma (aproximadamente 30 Hz en adelante): Se relacionan con diferentes procesos de actividad cerebral, como la integración de información y ciertas funciones cognitivas.</p>
+<section class="recuadro">
+<!-- REPRESENTACIÓN INTERACTIVA DE ONDAS CEREBRALES -->
+<section class="ondas-interactivas">
+
+
+    <div class="ondas-encabezado">
+        <span class="ondas-etiqueta">NEUROCIENCIA / EEG</span>
+        <h2>Visualizador de ondas cerebrales</h2>
+        <p>Selecciona una onda para explorar sus características y frecuencia.</p>
+    </div>
+
+    <div class="ondas-selector">
+        <button class="onda-btn activa" data-onda="delta">Delta</button>
+        <button class="onda-btn" data-onda="theta">Theta</button>
+        <button class="onda-btn" data-onda="alfa">Alfa</button>
+        <button class="onda-btn" data-onda="beta">Beta</button>
+        <button class="onda-btn" data-onda="gamma">Gamma</button>
+    </div>
+<!-- REPRODUCTOR DE AUDIO CEREBRAL -->
+
+<div class="reproductor-ondas">
+
+    <div class="audio-encabezado">
+        <span class="ondas-etiqueta">EXPERIENCIA AUDITIVA / AUDIO EEG</span>
+        <h3>Escucha las frecuencias cerebrales</h3>
+        <p>Selecciona una frecuencia para escuchar su representación sonora.</p>
+    </div>
+
+    <div class="audio-controles">
+
+        <button class="audio-btn" data-audio="delta">
+            <span>▶</span>
+            <strong>Delta</strong>
+            <small>0.5 – 4 Hz</small>
+        </button>
+
+        <button class="audio-btn" data-audio="theta">
+            <span>▶</span>
+            <strong>Theta</strong>
+            <small>4 – 8 Hz</small>
+        </button>
+
+        <button class="audio-btn" data-audio="alfa">
+            <span>▶</span>
+            <strong>Alfa</strong>
+            <small>8 – 13 Hz</small>
+        </button>
+
+        <button class="audio-btn" data-audio="beta">
+            <span>▶</span>
+            <strong>Beta</strong>
+            <small>13 – 30 Hz</small>
+        </button>
+
+        <button class="audio-btn" data-audio="gamma">
+            <span>▶</span>
+            <strong>Gamma</strong>
+            <small>30 Hz en adelante</small>
+        </button>
+
+    </div>
+
+    <div class="audio-reproduccion">
+
+        <div class="audio-estado">
+            <span class="audio-punto"></span>
+            <span id="estadoAudio">Reproductor detenido</span>
+        </div>
+
+        <div class="audio-acciones">
+            <button id="detenerAudio" class="detener-audio">
+                ■ Detener sonido
+            </button>
+        </div>
+
+    </div>
+
+    <p class="audio-nota">
+        Utiliza un volumen moderado. Los sonidos son simulaciones
+        mediante modulación de amplitud y no reproducen señales EEG reales.
+    </p>
+
+</div>
+
+    <div class="ondas-panel">
+
+        <div class="ondas-informacion">
+            <div>
+                <span class="ondas-subtitulo">ONDA SELECCIONADA</span>
+                <h3 id="nombreOnda">Ondas Delta</h3>
+                <span id="frecuenciaOnda" class="frecuencia">0.5 – 4 Hz</span>
+            </div>
+
+            <div class="ondas-indicador">
+                <span class="indicador-punto"></span>
+                <span id="estadoOnda">Sueño profundo</span>
+            </div>
+        </div>
+
+        <div class="grafica-contenedor">
+            <div class="grafica-titulo">
+                <span>ACTIVIDAD ELÉCTRICA</span>
+                <span>Representación ilustrativa</span>
+            </div>
+
+            <canvas id="graficaOndas"></canvas>
+
+            <div class="eje-tiempo">
+                <span>0 s</span>
+                <span>1 s</span>
+                <span>2 s</span>
+                <span>3 s</span>
+                <span>4 s</span>
+            </div>
+        </div>
+
+        <div class="ondas-descripcion">
+            <h4>Características principales</h4>
+            <p id="descripcionOnda">
+                Son las ondas más lentas de esta clasificación.
+                Se relacionan principalmente con el sueño profundo,
+                especialmente durante la fase N3 del sueño no REM.
+            </p>
+        </div>
+
+        <div class="ondas-datos">
+            <div class="dato-onda">
+                <span>FRECUENCIA</span>
+                <strong id="datoFrecuencia">0.5 – 4 Hz</strong>
+            </div>
+
+            <div class="dato-onda">
+                <span>ACTIVIDAD</span>
+                <strong id="datoActividad">Muy lenta</strong>
+            </div>
+
+            <div class="dato-onda">
+                <span>RELACIÓN</span>
+                <strong id="datoRelacion">Sueño profundo</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="nota-ondas">
+        Nota: La gráfica es una simulación visual de las frecuencias.
+        No representa una medición cerebral real mediante EEG.
+    </p>
+
+</section>
+</div>
+
+</section>
+</div>
+    <p class="parrafo_1">También conviene aclarar que los herzios cambian ligeramente según la fuente, la clasificación o la forma de medición</p>
+    <p class="parrafo_1">Para este proyecto se utilizarán únicamente las ondas Delta debido a su relación con el sueño profundo. Las ondas Delta son importantes porque Jigglypuff posee la capacidad ficticia de hacer dormir a quienes escuchan su canto. Por esta razón, resulta relevante estudiar este tipo de ondas cerebrales, ya que están asociadas con las etapas más profundas del sueño. Sin embargo, no se puede afirmar que el canto de Jigglypuff produzca directamente ondas Delta. Lo que sí puede investigarse es si ciertas características del sonido, como el ritmo, la intensidad, la repetición y el tono, pueden favorecer la relajación o facilitar la conciliación del sueño.</p>
+</section>
+
+<section class="recuadro">
+    <h1>Fisiología del sueño: Qué ocurre en el cerebro durante el sueño profundo y cómo influyen los estímulos sonoros repetitivos.</h1>
+    <p class="parrafo_1">El sueño es un proceso biológico indispensable para el funcionamiento del organismo. Durante este periodo, el cerebro no deja de trabajar, sino que modifica su actividad y atraviesa diferentes etapas que se repiten durante la noche. El sueño se divide en dos grandes fases: sueño no REM y sueño REM.</p>
+    <div class="internos">
+        <h1>Sueño no REM</h1>
+        <p class="parrafo_1">Se divide en tres etapas:</p>
+        <p class="parrafo_1">·N1: Es la transición entre la vigilia y el sueño. La actividad cerebral comienza a disminuir y la persona puede despertarse fácilmente.</p>
+        <p class="parrafo_1">·N2: El sueño se vuelve más estable. Disminuye la actividad muscular y aparecen patrones eléctricos característicos, como los husos del sueño.</p>
+        <p class="parrafo_1">·N3: Es la etapa de sueño profundo, en la que predominan las ondas lentas Delta. Durante esta fase es más difícil despertar a una persona y se desarrollan importantes procesos de recuperación física.</p>
+    </div>
+    <div class="internos">
+    <h1>Sueño REM</h1>
+    <p class="parrafo_1">Es una etapa caracterizada por movimientos oculares rápidos y una actividad cerebral más parecida a la vigilia. Se relaciona con los sueños, el procesamiento emocional y la consolidación de ciertos tipos de memoria.</p>
+    <img src="image/sueño.png" alt="" style="display: block; margin: auto;">
+    </div>
+</section>
+<section class="recuadro">
+    <h1>¿Por qué son importantes las ondas Delta?</h1>
+    <p class="parrafo_1">Las ondas Delta son especialmente relevantes para el proyecto porque representan una de las características eléctricas más importantes del sueño profundo.</p>
+    <h1>Durante la etapa N3:</h1>
+    <p class="parrafo_1">·Disminuye la respuesta del cerebro ante muchos estímulos externos.</p>
+    <p class="parrafo_1">·Se presentan ondas cerebrales lentas y de gran amplitud.</p>
+    <p class="parrafo_1">·Se desarrollan procesos relacionados con la recuperación física.</p>
+    <p class="parrafo_1">·Se favorecen determinados procesos de consolidación de la memoria.</p>
+    <p class="parrafo_1">Por esta razón, las ondas Delta pueden utilizarse como referencia para explicar el estado de sueño profundo que Jigglypuff provoca en el anime y los videojuegos. No obstante, debemos distinguir entre la actividad eléctrica del cerebro y las vibraciones del sonido: las ondas Delta no son sonidos que deban reproducirse para provocar sueño.</p>
+</section>
+<section class="recuadro">
+    <h1>¿Cómo influyen los estímulos sonoros repetitivos en el sueño?</h1>
+    <p class="parrafo_1">Los estímulos sonoros son vibraciones que llegan al oído y son interpretadas por el sistema nervioso. Dependiendo de sus características, pueden generar diferentes respuestas relacionadas con la atención, las emociones y el estado de relajación. Algunas personas utilizan música tranquila, sonidos ambientales o canciones de cuna para favorecer el descanso.</p>
+    <p class="parrafo_1">Esto puede relacionarse con diferentes características acústicas:</p>
+    <table>
+        <tr>
+            <th>caracteristicas</th>
+            <th>Posible relación con el descanso</th>
+        </tr>
+        <tr>
+            <td>Frecuencia</td>
+            <td>Determina si el sonido se percibe grave o agudo</td>
+        </tr>
+        <tr>
+            <td>Amplitud</td>
+            <td>Se relaciona con la intensidad del sonido</td>
+        </tr>
+        <tr>
+            <td>Ritmo</td>
+            <td>Un patrón constante puede resultar predecible</td>
+        </tr>
+        <tr>
+            <td>Repetición</td>
+            <td>Puede generar una sensación de continuidad</td>
+        </tr>
+        <tr>
+            <td>Duración</td>
+            <td>Permite estudiar cuánto tiempo se mantiene el estímulo</td>
+        </tr>  
+    </table>
+    <p class="parrafo_1">Un sonido que mantiene un patrón constante puede convertirse en un estímulo predecible. Cuando se trata de música tranquila, puede favorecer la relajación en algunas personas y ayudarles a conciliar el sueño</p>
+    <p class="parrafo_1">Sin embargo, no todos los sonidos repetitivos producen este efecto. Su influencia depende de factores como el volumen, las preferencias personales, la sensibilidad auditiva y el ambiente.</p>
+    <p class="parrafo_1">Por ejemplo, una canción con cambios bruscos de volumen o sonidos muy intensos puede provocar el efecto contrario: mantener a una persona alerta.</p>
+    <p class="parrafo_1">Una revisión sistemática publicada en el Journal of Clinical Sleep Medicine en 2022 analizó 34 estudios relacionados con la estimulación auditiva y el sueño. Aunque encontró resultados favorables en algunas investigaciones, concluyó que todavía no existe evidencia suficientemente sólida para asegurar que los estímulos sonoros mejoren el sueño en todas las personas.</p>
+    <p class="parrafo_1">En el caso de Jigglypuff, su canto puede interpretarse como una representación ficticia de una canción de cuna.</p>
+    <p class="parrafo_1">Para estudiar sus características podemos considerar:</p>
+    <p class="parrafo_1">·Si utiliza notas largas o cortas.</p>
+    <p class="parrafo_1">·Si mantiene un ritmo constante.</p>
+    <p class="parrafo_1">·Si repite determinadas notas o melodías.</p>
+    <p class="parrafo_1">·Si presenta cambios bruscos de tono.</p>
+    <p class="parrafo_1">·Si presenta cambios bruscos de tono.</p>
+    <p class="parrafo_1">Estas características permitirán construir una propuesta matemática del canto y analizar su comportamiento mediante funciones trigonométricas.</p>
+</section>
+<section class="recuadro">
+    <header>
+        <h1>Estas características permitirán construir una propuesta matemática del canto y analizar su comportamiento mediante funciones trigonométricas.</h1>
+    </header>
+    <p class="parrafo_1">Es importante distinguir ambos conceptos porque utilizan la misma unidad de medida, pero representan fenómenos diferentes.</p>
+    <h1>Frecuencia cerebral:</h1>
+    <p class="parrafo_1">representa la cantidad de ciclos por segundo de la actividad eléctrica registrada en el cerebro mediante un electroencefalograma.</p>
+    <h1>Frecuencia sonora:</h1>
+    <p class="parrafo_1">representa la cantidad de ciclos de vibración que tiene una onda sonora por segundo. Se relaciona con el tono que percibimos, es decir, si un sonido es grave o agudo.</p>
+    <p class="parrafo_1">representa la cantidad de ciclos de vibración que tiene una onda sonora por segundo. Se relaciona con el tono que percibimos, es decir, si un sonido es grave o agudo.</p>
+    <p class="parrafo_1">En cambio, podemos estudiar las características de su sonido y analizar si su ritmo, duración y repetición tienen semejanzas con estímulos auditivos utilizados para favorecer la relajación.</p>
+    <p class="">En cambio, podemos estudiar las características de su sonido y analizar si su ritmo, duración y repetición tienen semejanzas con estímulos auditivos utilizados para favorecer la relajación.</p>
+</section>
+</body>
+</html>

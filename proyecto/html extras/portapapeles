@@ -1,0 +1,9 @@
+<div class="objeto-funcion">
+        <section id="primero" >
+            <h2>Cálculo Diferencial y Trigonometría</h2>
+            <p id="pista">·Funciones trigonométricas: Gráficas, amplitud, periodo frecuencia angular ( 𝜔 ) y desplazamiento de fase (φ ) en ondas senoidales.</p>
+            <p id="pista">·Radianes y función compuesta: Por qué se trabaja en radianes al derivar y cómo la frecuencia se incorpora dentro del argumento de la función seno.</p>
+            <p id="pista">·Reglas de derivación: Derivadas de seno y coseno, regla del múltiplo constante y regla de la cadena.</p>
+            <p id="pista">·Primera derivada: Velocidad de vibración, puntos críticos (y'(t)=0) y localización de crestas y valles para hallar el periodo (T ).</p>
+            <p id="resaltar">·Segunda derivada: Aceleración de la onda, criterio de la segunda derivada para máximos y mínimos, y ecuación del movimiento armónico simple (y''=ω2y(t)).</p>
+        </section>

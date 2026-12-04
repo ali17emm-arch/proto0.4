@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema_Calculo</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/limites.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/FISICA DEL SONIDO.JS" defer></script>
+    <link rel="stylesheet" href="css/frecuencia de sonido.css">
+    <link rel="icon" href="image/Mate.svg" type="imagen/x-icon">
+</head>
+<body>
+<main>
+    <nav class="menu" aria-label="Secciones">
+    <details>
+        <summary>
+            <img src="image/menu.png" alt="Menú">
+        </summary>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="1problematica.html">Problema</a></li>
+                <li><a href="2Prueba.limite.html">Funciones utilizadas</a></li>
+                <li><a href="3Cálculo Diferencial y Trigonometría.html">Cálculo Diferencial y Trigonometría</a></li>
+                <li><a href="5Neurociencia.html">Neurociencia y Sueño (Ondas Delta)</a></li>
+            </ul>
+        </details>
+    </nav>
+</main>
+<header>
+    <h1>Física del Sonido y Frecuencia</h1>
+</header>
+<h1>A. Ondas mecánicas, presión sonora y relaciones de frecuencia</h1>
+<p>De acuerdo con los cursos de Física III impartidos en el plantel no dicen que:</p>
+<section class="recuadro">
+    <h1>Propagación del sonido:</h1>
+    <p class="parrafo_1">El sonido es una onda mecánica longitudinal que necesita un medio material (como el aire) para transmitirse. La vibración de la fuente empuja las capas de aire cercanas, propagando perturbaciones por choques sin trasladar permanentemente las moléculas de un extremo a otro.</p>
+    <h1>Presión sonora:</h1>
+    <p class="parrafo_1">Las zonas de compresión (mayor densidad y presión, asociadas a las crestas de y(t) y de rarefacción (menor presión, asociadas a los valles de y(t) viajan en la dirección de propagación y hacen vibrar el oído.</p>
+    <h1 style="text-align: center; font-size: 30px;">Origen de f=1/T y w=2πf</h1>
+    <p class="parrafo_1">Si 1 ciclo dura T segundo, en 1 segundos f=1/T caben ciclos, medidos en Hertz (Hz=8^-1). Como cada ciclo equivale a 2π rad, la rapidez angular (frecuencia angular) resulta de multiplicar los radianes por ciclo por los ciclos por segundo: ω=2πf.</p>
+</section>
+<h1>B. Rango audible humano y notas musicales</h1>
+<section class="recuadro">
+    <h1>Espectro audible:</h1>
+    <p class="parrafo_1">El oído humano percibe aproximadamente entre 20 Hz y 20,000 Hz. Por debajo de 20 HZ están los infrasonidos (donde se sitúan las ondas cerebrales Delta, de 0.5 Hz a 4 Hz), y por encima de 20,000 Hz los ultrasonidos.</p>
+    <h1>Tonos suaves (graves) frente a agudos:</h1>
+     <p class="parrafo_1">La frecuencia f define la altura tonal. Las frecuencias bajas tienen periodos mayores y menor aceleración máxima (2πf)^2, percibiéndose como sonidos más graves y suaves; las frecuencias altas oscilan más veces por segundo y se perciben como más agudas. Hay que aclarar que la frecuencia del sonido que escuchamos no es lo mismo que la frecuencia de las ondas cerebrales. Por ejemplo, un sonido de 200 Hz no significa que el cerebro produzca ondas de 200 Hz. Son fenómenos distintos, aunque los estímulos sonoros pueden influir en la actividad cerebral.</p>
+
+<section id="espectro" class="seccion-frecuencia">
+
+    <div class="encabezado-frecuencia">
+        <h2>Visualización interactiva de la frecuencia sonora</h2>
+        <p>
+            Observa cómo cambia una onda sonora al modificar
+            su frecuencia y escucha las diferencias entre
+            sonidos graves, medios y agudos.
+        </p>
+    </div>
+
+    <!-- INFORMACIÓN Y CONTROLES -->
+    <div class="panel-frecuencia">
+
+        <div class="informacion-frecuencia">
+
+            <h3>Frecuencia actual</h3>
+
+            <div class="valor-frecuencia">
+                <span id="valorFrecuencia">50 Hz</span>
+            </div>
+
+            <input
+                type="range"
+                id="controlFrecuencia"
+                min="20"
+                max="1000"
+                value="50"
+                step="1"
+            >
+
+            <div class="limites-frecuencia">
+                <span>20 Hz</span>
+                <span>1000 Hz</span>
+            </div>
+
+            <div class="botones-frecuencia">
+                <button data-frecuencia="50">Grave</button>
+                <button data-frecuencia="200">Medio</button>
+                <button data-frecuencia="800">Agudo</button>
+            </div>
+
+            <div class="estado-audio" id="estadoAudio">
+                <span class="indicador-audio"></span>
+                <span id="textoEstado">Animación automática</span>
+            </div>
+
+            <div class="controles-audio">
+
+                <button id="iniciarSonido" type="button">
+                    ▶ Activar sonido
+                </button>
+
+                <button id="detenerSonido" type="button">
+                    Ⅱ Pausar
+                </button>
+
+                <button id="reiniciarSonido" type="button">
+                    ↻ Reiniciar
+                </button>
+
+            </div>
+
+            <p class="nota-audio">
+                La animación comienza automáticamente.
+                Activa el sonido para escuchar los cambios.
+            </p>
+
+        </div>
+
+        <!-- GRÁFICA PRINCIPAL -->
+        <div class="grafica-frecuencia">
+
+            <h3>Movimiento de la onda sonora</h3>
+
+            <div class="contenedor-grafica">
+                <canvas id="graficaFrecuencias"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DATOS EN TIEMPO REAL -->
+    <div class="datos-frecuencia">
+
+        <div class="dato">
+            <span>Frecuencia</span>
+            <strong id="datoFrecuencia">50 Hz</strong>
+        </div>
+
+        <div class="dato">
+            <span>Periodo</span>
+            <strong id="datoPeriodo">20 ms</strong>
+        </div>
+
+        <div class="dato">
+            <span>Tipo de sonido</span>
+            <strong id="datoTipo">Grave</strong>
+        </div>
+
+        <div class="dato">
+            <span>Frecuencia angular</span>
+            <strong id="datoAngular">314.16 rad/s</strong>
+        </div>
+
+    </div>
+
+    <!-- COMPARACIÓN -->
+    <div class="comparacion-ondas">
+
+        <h3>Comparación de frecuencias</h3>
+
+        <p>
+            Las tres ondas se representan durante el mismo
+            intervalo de tiempo para comparar sus oscilaciones.
+        </p>
+
+        <div class="contenedor-grafica">
+            <canvas id="graficaComparacion"></canvas>
+        </div>
+
+    </div>
+</section>
+
+</section>
+    <div class="aclaracion-cerebral">
+
+        <h3>¿Frecuencia sonora y frecuencia cerebral son lo mismo?</h3>
+
+        <p>
+            No. La frecuencia sonora representa las vibraciones del sonido
+            que se transmiten por un medio material, mientras que las
+            ondas cerebrales representan la actividad eléctrica del cerebro.
+        </p>
+
+        <p>
+            Por ejemplo, escuchar un sonido de 200 Hz no significa que
+            nuestro cerebro esté produciendo ondas de 200 Hz.
+            Son fenómenos diferentes, aunque los estímulos auditivos
+            pueden influir en la actividad cerebral.
+        </p>
+
+    </div>
+
+</section>
+</body>
+</html>

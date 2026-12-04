@@ -1,0 +1,322 @@
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+
+.seccion-frecuencia {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #f4f8ff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+}
+
+.encabezado-frecuencia {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.encabezado-frecuencia h2 {
+    color: #12345b;
+    font-size: 28px;
+}
+
+.encabezado-frecuencia p {
+    color: #52677f;
+    line-height: 1.7;
+}
+
+/* =====================================
+   PANEL DE CONTROLES Y GRÁFICA
+===================================== */
+
+.panel-frecuencia {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 25px;
+}
+
+.informacion-frecuencia,
+.grafica-frecuencia {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.informacion-frecuencia h3,
+.grafica-frecuencia h3 {
+    color: #163e68;
+}
+
+.valor-frecuencia {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.valor-frecuencia span {
+    font-size: 35px;
+    font-weight: bold;
+    color: #1674d1;
+}
+
+#controlFrecuencia {
+    width: 100%;
+    accent-color: #1674d1;
+    cursor: pointer;
+}
+
+.limites-frecuencia {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #738399;
+    margin-top: 8px;
+}
+
+/* =====================================
+   BOTONES DE FRECUENCIA
+===================================== */
+
+.botones-frecuencia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.botones-frecuencia button {
+    border: none;
+    background: #e4efff;
+    color: #164b80;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botones-frecuencia button:hover {
+    background: #176fc4;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   GRÁFICAS
+===================================== */
+
+.contenedor-grafica {
+    position: relative;
+    width: 100%;
+    height: 340px;
+}
+
+.contenedor-grafica canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.comparacion-ondas {
+    background: white;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.comparacion-ondas h3 {
+    color: #163e68;
+}
+
+.comparacion-ondas p {
+    color: #63758a;
+    line-height: 1.6;
+}
+
+/* =====================================
+   DATOS EN TIEMPO REAL
+===================================== */
+
+.datos-frecuencia {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.dato {
+    background: white;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 12px;
+    border-bottom: 4px solid #2583e8;
+}
+
+.dato span {
+    display: block;
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 10px;
+}
+
+.dato strong {
+    color: #163e68;
+    font-size: 19px;
+}
+
+/* =====================================
+   REPRODUCTOR Y ESTADO
+===================================== */
+
+.estado-audio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #edf2f7;
+    border-radius: 8px;
+    color: #52677f;
+    margin: 22px 0 15px;
+    font-size: 13px;
+}
+
+.indicador-audio {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    background: #8996a5;
+    border-radius: 50%;
+}
+
+.estado-audio.activo {
+    background: #e4f5eb;
+    color: #167443;
+}
+
+.estado-audio.activo .indicador-audio {
+    background: #20a464;
+    box-shadow: 0 0 10px #20a464;
+    animation: pulsarAudio 1s infinite;
+}
+
+.controles-audio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.controles-audio button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#iniciarSonido {
+    background: #176fc4;
+    color: white;
+}
+
+#detenerSonido {
+    background: #e7edf5;
+    color: #29435f;
+}
+
+#reiniciarSonido {
+    background: #fff1d6;
+    color: #805a13;
+}
+
+.controles-audio button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.95);
+}
+
+.nota-audio {
+    font-size: 12px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+/* =====================================
+   EXPLICACIÓN CEREBRAL
+===================================== */
+
+.aclaracion-cerebral {
+    margin-top: 25px;
+    padding: 25px;
+    background: #e3efff;
+    border-left: 5px solid #247bd0;
+    border-radius: 10px;
+}
+
+.aclaracion-cerebral h3 {
+    color: #123c68;
+}
+
+.aclaracion-cerebral p {
+    color: #40566f;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* =====================================
+   ANIMACIONES
+===================================== */
+
+@keyframes pulsarAudio {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.4);
+    }
+}
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 850px) {
+
+    .panel-frecuencia {
+        grid-template-columns: 1fr;
+    }
+
+    .datos-frecuencia {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .seccion-frecuencia {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .datos-frecuencia {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dato strong {
+        font-size: 15px;
+    }
+
+    .contenedor-grafica {
+        height: 280px;
+    }
+
+}

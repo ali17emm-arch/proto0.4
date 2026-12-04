@@ -1,0 +1,450 @@
+
+/* =====================================
+   VISUALIZADOR DE ONDAS CEREBRALES
+===================================== */
+
+.ondas-interactivas {
+    --onda-color: #36d9ff;
+
+    width: 100%;
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(145deg, #101c35, #07101f);
+    border: 1px solid rgba(54, 217, 255, 0.2);
+    border-radius: 22px;
+
+    color: #ffffff;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* Encabezado */
+
+.ondas-encabezado {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.ondas-etiqueta {
+    color: #36d9ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.ondas-encabezado h2 {
+    font-size: clamp(23px, 4vw, 34px);
+    margin: 12px 0;
+    color: white;
+}
+
+.ondas-encabezado p {
+    color: #a9bdd5;
+    font-size: 15px;
+}
+
+/* Botones */
+
+.ondas-selector {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.onda-btn {
+    padding: 12px 25px;
+    border: 1px solid #314660;
+    border-radius: 10px;
+
+    background: #15243b;
+    color: #b8c9dc;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.onda-btn:hover {
+    border-color: var(--onda-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.onda-btn.activa {
+    background: var(--onda-color);
+    color: #07101f;
+    border-color: var(--onda-color);
+    box-shadow: 0 0 20px color-mix(
+        in srgb,
+        var(--onda-color) 35%,
+        transparent
+    );
+}
+
+/* Panel principal */
+
+.ondas-panel {
+    background: rgba(17, 34, 57, 0.85);
+    border: 1px solid #263c58;
+    border-radius: 17px;
+    padding: 25px;
+}
+
+/* Información superior */
+
+.ondas-informacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.ondas-subtitulo {
+    color: #829bb7;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.ondas-informacion h3 {
+    margin: 10px 0;
+    font-size: 27px;
+    color: var(--onda-color);
+}
+
+.frecuencia {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.ondas-indicador {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #1c3049;
+    padding: 10px 15px;
+    border-radius: 30px;
+    color: #d0e1f5;
+    font-size: 13px;
+}
+
+.indicador-punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--onda-color);
+    box-shadow: 0 0 12px var(--onda-color);
+}
+
+/* Gráfica */
+
+.grafica-contenedor {
+    margin-top: 30px;
+    padding: 18px;
+    border-radius: 13px;
+    background: #080f1c;
+    border: 1px solid #26364c;
+}
+
+.grafica-titulo {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: #8ca5c1;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+#graficaOndas {
+    display: block;
+    width: 100%;
+    height: 230px;
+}
+
+/* Eje de tiempo */
+
+.eje-tiempo {
+    display: flex;
+    justify-content: space-between;
+    color: #71869e;
+    font-size: 11px;
+    padding-top: 8px;
+    border-top: 1px solid #24344a;
+}
+
+/* Descripción */
+
+.ondas-descripcion {
+    margin-top: 25px;
+}
+
+.ondas-descripcion h4 {
+    color: var(--onda-color);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.ondas-descripcion p {
+    color: #c1d0e0;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* Datos inferiores */
+
+.ondas-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.dato-onda {
+    padding: 17px;
+    border-radius: 12px;
+    background: #14263e;
+    border: 1px solid #2b405c;
+}
+
+.dato-onda span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #829bb7;
+    margin-bottom: 9px;
+}
+
+.dato-onda strong {
+    font-size: 14px;
+    color: white;
+}
+
+/* Nota */
+
+.nota-ondas {
+    margin-top: 20px;
+    text-align: center;
+    color: #829bb7;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 650px) {
+
+    .ondas-interactivas {
+        padding: 15px;
+    }
+
+    .ondas-panel {
+        padding: 15px;
+    }
+
+    .ondas-selector {
+        gap: 7px;
+    }
+
+    .onda-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .ondas-datos {
+        grid-template-columns: 1fr;
+    }
+
+    #graficaOndas {
+        height: 190px;
+    }
+
+    .frecuencia {
+        font-size: 19px;
+    }
+}
+
+
+/* =====================================
+   REPRODUCTOR DE AUDIO
+===================================== */
+
+.reproductor-ondas {
+    margin-top: 30px;
+    padding: 25px;
+    background: #0b1729;
+    border: 1px solid #263e5b;
+    border-radius: 17px;
+}
+
+.audio-encabezado {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.audio-encabezado h3 {
+    color: white;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.audio-encabezado p {
+    color: #9bb0c8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Botones de reproducción */
+
+.audio-controles {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.audio-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+
+    padding: 18px 8px;
+
+    background: #172b45;
+    border: 1px solid #304761;
+    border-radius: 12px;
+
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.audio-btn span {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: var(--onda-color);
+    color: #07101f;
+
+    font-size: 15px;
+}
+
+.audio-btn strong {
+    font-size: 15px;
+}
+
+.audio-btn small {
+    color: #9bb0c8;
+    font-size: 11px;
+    text-align: center;
+}
+
+.audio-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--onda-color);
+}
+
+.audio-btn.reproduciendo {
+    border-color: var(--onda-color);
+    background: #243c59;
+    box-shadow: 0 0 18px rgba(54, 217, 255, 0.15);
+}
+
+/* Estado del reproductor */
+
+.audio-reproduccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 25px;
+    padding: 18px;
+
+    background: #14263e;
+    border-radius: 12px;
+}
+
+.audio-estado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #d0e1f5;
+    font-size: 13px;
+}
+
+.audio-punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #71869e;
+}
+
+.audio-punto.activo {
+    background: #35e6a1;
+    box-shadow: 0 0 12px #35e6a1;
+}
+
+.detener-audio {
+    padding: 11px 18px;
+    border: 1px solid #ff647c;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #ff8495;
+
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.detener-audio:hover {
+    background: #ff647c;
+    color: #101c35;
+}
+
+.audio-nota {
+    margin-top: 18px;
+    color: #829bb7;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 700px) {
+
+    .audio-controles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .audio-btn:last-child {
+        grid-column: span 2;
+    }
+
+    .audio-reproduccion {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .detener-audio {
+        width: 100%;
+    }
+}
